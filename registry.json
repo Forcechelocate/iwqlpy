@@ -1,0 +1,1901 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "trading-ui",
+  "homepage": "https://github.com/blixvip/trading-ui",
+  "items": [
+    {
+      "name": "trading-theme",
+      "type": "registry:theme",
+      "title": "Trading theme",
+      "description": "Direction tokens (up / down / flat) and chart surface tokens layered onto the shadcn palette, in light, dark, and a deuteranopia-safe variant.",
+      "dependencies": [
+        "tw-animate-css"
+      ],
+      "files": [
+        {
+          "path": "src/lib/styles.css",
+          "type": "registry:style",
+          "target": "app/trading-ui.css"
+        }
+      ]
+    },
+    {
+      "name": "trading-lib",
+      "type": "registry:lib",
+      "title": "Trading utilities",
+      "description": "Number and time formatting, tick rounding, canvas scales, and the hooks the charts need (element size, price flash, reduced motion).",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/canvas.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/canvas.ts"
+        },
+        {
+          "path": "src/lib/hooks.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/hooks.ts"
+        }
+      ]
+    },
+    {
+      "name": "mock-market",
+      "type": "registry:lib",
+      "title": "Mock market feed",
+      "description": "Seeded, deterministic market data: OHLCV bars, an order book, prints and quotes, plus a hook that ticks them. For demos, stories and tests - not market data.",
+      "files": [
+        {
+          "path": "src/lib/data/mock-market.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/mock-market.ts"
+        },
+        {
+          "path": "src/lib/data/use-mock-market.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/use-mock-market.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        }
+      ]
+    },
+    {
+      "name": "trading-provider",
+      "type": "registry:component",
+      "title": "TradingProvider",
+      "description": "Scopes theme, direction palette and instrument formatting defaults to a subtree.",
+      "dependencies": [
+        "@radix-ui/react-tooltip"
+      ],
+      "registryDependencies": [
+        "@trading-ui/trading-theme"
+      ],
+      "files": [
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/tooltip.tsx",
+          "type": "registry:component",
+          "target": "components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        }
+      ]
+    },
+    {
+      "name": "panel-boundary",
+      "type": "registry:component",
+      "title": "PanelBoundary",
+      "description": "React error boundary that contains a render fault to one widget instead of unmounting the terminal, with resetKeys recovery and an onError hook for your reporter.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/error-boundary.tsx",
+          "type": "registry:component",
+          "target": "components/trading/error-boundary.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "panel",
+      "type": "registry:component",
+      "title": "Panel",
+      "description": "Widget frame: fixed header, flexible body that shrinks inside a grid layout.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/panel.tsx",
+          "type": "registry:component",
+          "target": "components/trading/panel.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/card.tsx",
+          "type": "registry:component",
+          "target": "components/ui/card.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:component",
+      "title": "Segmented control",
+      "description": "Interval picker and side switch on Radix ToggleGroup, with buy/sell direction tinting and no way to end up with nothing selected.",
+      "dependencies": [
+        "@radix-ui/react-toggle-group",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/segmented-control.tsx",
+          "type": "registry:component",
+          "target": "components/trading/segmented-control.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/toggle-group.tsx",
+          "type": "registry:component",
+          "target": "components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:component",
+      "title": "Number field",
+      "description": "Price and quantity entry that keeps your keystrokes intact and refuses to change value on scroll.",
+      "dependencies": [
+        "@radix-ui/react-label",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/number-field.tsx",
+          "type": "registry:component",
+          "target": "components/trading/number-field.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/label.tsx",
+          "type": "registry:component",
+          "target": "components/ui/label.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "price",
+      "type": "registry:component",
+      "title": "Price",
+      "description": "Tabular price with optional tick flash and big-figure emphasis.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/price.tsx",
+          "type": "registry:component",
+          "target": "components/trading/price.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/hooks.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/hooks.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "delta",
+      "type": "registry:component",
+      "title": "Delta",
+      "description": "Change indicator that carries direction three ways - color, icon and sign - so it survives grayscale and colorblindness.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/delta.tsx",
+          "type": "registry:component",
+          "target": "components/trading/delta.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:component",
+      "title": "Stat",
+      "description": "Labelled figure for a KPI strip.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/stat.tsx",
+          "type": "registry:component",
+          "target": "components/trading/stat.tsx"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:component",
+      "title": "Sparkline",
+      "description": "Inline SVG trend line with optional area fill and baseline.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/sparkline.tsx",
+          "type": "registry:component",
+          "target": "components/trading/sparkline.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "candle-chart",
+      "type": "registry:component",
+      "title": "Candle chart",
+      "description": "Canvas OHLC chart: candles, hollow candles, line or area, with volume, moving averages, crosshair and an OHLC readout.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/trading/empty-state.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/illustrations.tsx",
+          "type": "registry:component",
+          "target": "components/trading/illustrations.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/skeletons.tsx",
+          "type": "registry:component",
+          "target": "components/trading/skeletons.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/candle-chart.tsx",
+          "type": "registry:component",
+          "target": "components/trading/candle-chart.tsx"
+        },
+        {
+          "path": "src/lib/canvas.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/canvas.ts"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/hooks.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/hooks.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "depth-chart",
+      "type": "registry:component",
+      "title": "Depth chart",
+      "description": "Cumulative bid/ask depth, drawn as steps rather than a smoothed curve.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/depth-chart.tsx",
+          "type": "registry:component",
+          "target": "components/trading/depth-chart.tsx"
+        },
+        {
+          "path": "src/lib/canvas.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/canvas.ts"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/hooks.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/hooks.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "order-book",
+      "type": "registry:component",
+      "title": "Order book",
+      "description": "Ladder or two-column book with depth bars scaled across both sides, a spread row, and markers for your own resting orders.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/trading/empty-state.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/illustrations.tsx",
+          "type": "registry:component",
+          "target": "components/trading/illustrations.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/skeletons.tsx",
+          "type": "registry:component",
+          "target": "components/trading/skeletons.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/order-book.tsx",
+          "type": "registry:component",
+          "target": "components/trading/order-book.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "trade-tape",
+      "type": "registry:component",
+      "title": "Trade tape",
+      "description": "Time and sales, colored by aggressor side, with block-print highlighting.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/trading/empty-state.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/illustrations.tsx",
+          "type": "registry:component",
+          "target": "components/trading/illustrations.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/skeletons.tsx",
+          "type": "registry:component",
+          "target": "components/trading/skeletons.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/trade-tape.tsx",
+          "type": "registry:component",
+          "target": "components/trading/trade-tape.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "ticker-tape",
+      "type": "registry:component",
+      "title": "Ticker tape",
+      "description": "Seamless scrolling quote strip that pauses on hover and stops entirely under prefers-reduced-motion.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/ticker-tape.tsx",
+          "type": "registry:component",
+          "target": "components/trading/ticker-tape.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/delta.tsx",
+          "type": "registry:component",
+          "target": "components/trading/delta.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/hooks.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/hooks.ts"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "watchlist",
+      "type": "registry:component",
+      "title": "Watchlist",
+      "description": "Symbol list with price, change and an inline sparkline, as a real listbox.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/trading/empty-state.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/illustrations.tsx",
+          "type": "registry:component",
+          "target": "components/trading/illustrations.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/skeletons.tsx",
+          "type": "registry:component",
+          "target": "components/trading/skeletons.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/watchlist.tsx",
+          "type": "registry:component",
+          "target": "components/trading/watchlist.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/delta.tsx",
+          "type": "registry:component",
+          "target": "components/trading/delta.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/sparkline.tsx",
+          "type": "registry:component",
+          "target": "components/trading/sparkline.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "symbol-header",
+      "type": "registry:component",
+      "title": "Symbol header",
+      "description": "Instrument banner: last price with tick flash, day change, bid/ask and range.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/symbol-header.tsx",
+          "type": "registry:component",
+          "target": "components/trading/symbol-header.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/delta.tsx",
+          "type": "registry:component",
+          "target": "components/trading/delta.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/stat.tsx",
+          "type": "registry:component",
+          "target": "components/trading/stat.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/hooks.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/hooks.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "order-ticket",
+      "type": "registry:component",
+      "title": "Order ticket",
+      "description": "Order entry with tick-snapped prices, a size slider, live cost estimate, an optional confirm dialog, and validation that blocks fat-fingers but only warns about legitimate risk.",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "@radix-ui/react-label",
+        "@radix-ui/react-select",
+        "@radix-ui/react-slider",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-toggle-group",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/order-ticket.tsx",
+          "type": "registry:component",
+          "target": "components/trading/order-ticket.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/number-field.tsx",
+          "type": "registry:component",
+          "target": "components/trading/number-field.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/segmented-control.tsx",
+          "type": "registry:component",
+          "target": "components/trading/segmented-control.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/button.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/ui/dialog.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/label.tsx",
+          "type": "registry:component",
+          "target": "components/ui/label.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/select.tsx",
+          "type": "registry:component",
+          "target": "components/ui/select.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/slider.tsx",
+          "type": "registry:component",
+          "target": "components/ui/slider.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/toggle-group.tsx",
+          "type": "registry:component",
+          "target": "components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "positions-table",
+      "type": "registry:component",
+      "title": "Positions table",
+      "description": "Open positions marked to market, with signed quantities so shorts need no special case.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/trading/empty-state.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/illustrations.tsx",
+          "type": "registry:component",
+          "target": "components/trading/illustrations.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/skeletons.tsx",
+          "type": "registry:component",
+          "target": "components/trading/skeletons.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/positions-table.tsx",
+          "type": "registry:component",
+          "target": "components/trading/positions-table.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/delta.tsx",
+          "type": "registry:component",
+          "target": "components/trading/delta.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/button.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/table.tsx",
+          "type": "registry:component",
+          "target": "components/ui/table.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "order-blotter",
+      "type": "registry:component",
+      "title": "Order blotter",
+      "description": "Today's orders and their state, with inline cancel.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/trading/empty-state.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/illustrations.tsx",
+          "type": "registry:component",
+          "target": "components/trading/illustrations.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/skeletons.tsx",
+          "type": "registry:component",
+          "target": "components/trading/skeletons.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/order-blotter.tsx",
+          "type": "registry:component",
+          "target": "components/trading/order-blotter.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/button.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/table.tsx",
+          "type": "registry:component",
+          "target": "components/ui/table.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "fills-table",
+      "type": "registry:component",
+      "title": "Fills table",
+      "description": "Executions rather than instructions: every fill with its price, fee and maker/taker flag, totalled at the quantity-weighted average.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/trading/empty-state.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/illustrations.tsx",
+          "type": "registry:component",
+          "target": "components/trading/illustrations.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/skeletons.tsx",
+          "type": "registry:component",
+          "target": "components/trading/skeletons.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/fills-table.tsx",
+          "type": "registry:component",
+          "target": "components/trading/fills-table.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/table.tsx",
+          "type": "registry:component",
+          "target": "components/ui/table.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "indicator-pane",
+      "type": "registry:component",
+      "title": "Indicator pane",
+      "description": "The sub-pane under a price chart: Wilder RSI, MACD with histogram, or volume - on its own scale, sharing the chart x-axis.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/indicator-pane.tsx",
+          "type": "registry:component",
+          "target": "components/trading/indicator-pane.tsx"
+        },
+        {
+          "path": "src/lib/canvas.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/canvas.ts"
+        },
+        {
+          "path": "src/lib/hooks.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/hooks.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "buy-sell-buttons",
+      "type": "registry:component",
+      "title": "Buy / sell buttons",
+      "description": "One-click dealing buttons with live bid and offer and the spread between them, in the FX layout: sell left, buy right.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/buy-sell-buttons.tsx",
+          "type": "registry:component",
+          "target": "components/trading/buy-sell-buttons.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/hooks.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/hooks.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "quick-trade-bar",
+      "type": "registry:component",
+      "title": "Quick trade bar",
+      "description": "Preset sizes, buy and sell, and flatten / reverse kept behind a rule so a size chip is never next to a close-everything button.",
+      "dependencies": [
+        "@radix-ui/react-label",
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/quick-trade-bar.tsx",
+          "type": "registry:component",
+          "target": "components/trading/quick-trade-bar.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/number-field.tsx",
+          "type": "registry:component",
+          "target": "components/trading/number-field.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/button.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/label.tsx",
+          "type": "registry:component",
+          "target": "components/ui/label.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "bracket-fields",
+      "type": "registry:component",
+      "title": "Bracket + leverage",
+      "description": "Stop loss and take profit with the risk/reward the pair actually implies, plus a leverage selector that states the liquidation distance.",
+      "dependencies": [
+        "@radix-ui/react-label",
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/bracket-fields.tsx",
+          "type": "registry:component",
+          "target": "components/trading/bracket-fields.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/number-field.tsx",
+          "type": "registry:component",
+          "target": "components/trading/number-field.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/button.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/label.tsx",
+          "type": "registry:component",
+          "target": "components/ui/label.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "interval-picker",
+      "type": "registry:component",
+      "title": "Interval picker",
+      "description": "Chart timeframes: favourites stay one click away, the rest live in a grouped dropdown, and the active interval is always visible.",
+      "dependencies": [
+        "@radix-ui/react-select",
+        "@radix-ui/react-toggle-group",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/interval-picker.tsx",
+          "type": "registry:component",
+          "target": "components/trading/interval-picker.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/segmented-control.tsx",
+          "type": "registry:component",
+          "target": "components/trading/segmented-control.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/select.tsx",
+          "type": "registry:component",
+          "target": "components/ui/select.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/toggle-group.tsx",
+          "type": "registry:component",
+          "target": "components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "time-range-picker",
+      "type": "registry:component",
+      "title": "Time range picker",
+      "description": "1D through ALL, with a calendar-aware resolver so YTD means January 1st and a month back from the 31st is not thirty days.",
+      "dependencies": [
+        "@radix-ui/react-toggle-group",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/time-range-picker.tsx",
+          "type": "registry:component",
+          "target": "components/trading/time-range-picker.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/segmented-control.tsx",
+          "type": "registry:component",
+          "target": "components/trading/segmented-control.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/toggle-group.tsx",
+          "type": "registry:component",
+          "target": "components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "session-clock",
+      "type": "registry:component",
+      "title": "Session clock",
+      "description": "Market phase and a countdown to the next change, with pre and post sessions and a real always-open case for crypto.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/session-clock.tsx",
+          "type": "registry:component",
+          "target": "components/trading/session-clock.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "dom-ladder",
+      "type": "registry:component",
+      "title": "DOM ladder",
+      "description": "Click-to-trade depth of market on a fixed price axis, so the level under your cursor is still that level when you click.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/dom-ladder.tsx",
+          "type": "registry:component",
+          "target": "components/trading/dom-ladder.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "volume-profile",
+      "type": "registry:component",
+      "title": "Volume profile",
+      "description": "Volume at price with point of control and value area, spreading each bar across the range it actually covered.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/volume-profile.tsx",
+          "type": "registry:component",
+          "target": "components/trading/volume-profile.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "market-heatmap",
+      "type": "registry:component",
+      "title": "Market heatmap",
+      "description": "Squarified treemap sized by weight and coloured by direction, for a market or a book.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/market-heatmap.tsx",
+          "type": "registry:component",
+          "target": "components/trading/market-heatmap.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "quote-grid",
+      "type": "registry:component",
+      "title": "Quote grid",
+      "description": "A dense, sortable multi-instrument quote board with inline trends.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/trading/empty-state.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/illustrations.tsx",
+          "type": "registry:component",
+          "target": "components/trading/illustrations.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/skeletons.tsx",
+          "type": "registry:component",
+          "target": "components/trading/skeletons.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/quote-grid.tsx",
+          "type": "registry:component",
+          "target": "components/trading/quote-grid.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/delta.tsx",
+          "type": "registry:component",
+          "target": "components/trading/delta.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/price.tsx",
+          "type": "registry:component",
+          "target": "components/trading/price.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/sparkline.tsx",
+          "type": "registry:component",
+          "target": "components/trading/sparkline.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/table.tsx",
+          "type": "registry:component",
+          "target": "components/ui/table.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/hooks.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/hooks.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "day-range-bar",
+      "type": "registry:component",
+      "title": "Day range bar",
+      "description": "Where price sits inside its day range, with the 52-week range on the same track so the two stay comparable.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/day-range-bar.tsx",
+          "type": "registry:component",
+          "target": "components/trading/day-range-bar.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "pnl-chart",
+      "type": "registry:component",
+      "title": "P&L chart",
+      "description": "Equity curve with drawdown shaded from the running peak, because \"up on the day\" and \"below the high-water mark\" are different questions.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/pnl-chart.tsx",
+          "type": "registry:component",
+          "target": "components/trading/pnl-chart.tsx"
+        },
+        {
+          "path": "src/lib/canvas.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/canvas.ts"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/hooks.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/hooks.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "account-summary",
+      "type": "registry:component",
+      "title": "Account summary",
+      "description": "Equity, day P&L, buying power and a banded margin meter that marks the thresholds rather than fading through them.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/account-summary.tsx",
+          "type": "registry:component",
+          "target": "components/trading/account-summary.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/delta.tsx",
+          "type": "registry:component",
+          "target": "components/trading/delta.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/stat.tsx",
+          "type": "registry:component",
+          "target": "components/trading/stat.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "exposure-bar",
+      "type": "registry:component",
+      "title": "Exposure bar",
+      "description": "Gross exposure as a stacked bar with longs and shorts on separate tracks, so a hedged book does not read as flat.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/exposure-bar.tsx",
+          "type": "registry:component",
+          "target": "components/trading/exposure-bar.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/positions-table.tsx",
+          "type": "registry:component",
+          "target": "components/trading/positions-table.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/delta.tsx",
+          "type": "registry:component",
+          "target": "components/trading/delta.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/button.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/table.tsx",
+          "type": "registry:component",
+          "target": "components/ui/table.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/trading/empty-state.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/illustrations.tsx",
+          "type": "registry:component",
+          "target": "components/trading/illustrations.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/skeletons.tsx",
+          "type": "registry:component",
+          "target": "components/trading/skeletons.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "allocation-bar",
+      "type": "registry:component",
+      "title": "Allocation bar",
+      "description": "Portfolio weights by gross exposure as one stacked bar plus a legend, with a concentration warning and shorts hatched as well as coloured.",
+      "files": [
+        {
+          "path": "src/lib/components/trading/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/trading/empty-state.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/illustrations.tsx",
+          "type": "registry:component",
+          "target": "components/trading/illustrations.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/skeletons.tsx",
+          "type": "registry:component",
+          "target": "components/trading/skeletons.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/allocation-bar.tsx",
+          "type": "registry:component",
+          "target": "components/trading/allocation-bar.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "connection-status",
+      "type": "registry:component",
+      "title": "Connection status",
+      "description": "Feed health with latency and staleness, treating \"connected but slow\" as its own state rather than a green dot.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/connection-status.tsx",
+          "type": "registry:component",
+          "target": "components/trading/connection-status.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "symbol-search",
+      "type": "registry:component",
+      "title": "Symbol search",
+      "description": "Command-palette instrument search, ranked so an exact ticker beats a prefix beats a company-name hit.",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/symbol-search.tsx",
+          "type": "registry:component",
+          "target": "components/trading/symbol-search.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/delta.tsx",
+          "type": "registry:component",
+          "target": "components/trading/delta.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/ui/dialog.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "price-alerts",
+      "type": "registry:component",
+      "title": "Price alerts",
+      "description": "Alert levels with how far away each one is, and triggered alerts that stay in the list instead of vanishing.",
+      "dependencies": [
+        "@radix-ui/react-label",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-toggle-group",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/trading/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/trading/empty-state.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/illustrations.tsx",
+          "type": "registry:component",
+          "target": "components/trading/illustrations.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/skeletons.tsx",
+          "type": "registry:component",
+          "target": "components/trading/skeletons.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/price-alerts.tsx",
+          "type": "registry:component",
+          "target": "components/trading/price-alerts.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/number-field.tsx",
+          "type": "registry:component",
+          "target": "components/trading/number-field.tsx"
+        },
+        {
+          "path": "src/lib/components/trading/segmented-control.tsx",
+          "type": "registry:component",
+          "target": "components/trading/segmented-control.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/badge.tsx",
+          "type": "registry:component",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/button.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/label.tsx",
+          "type": "registry:component",
+          "target": "components/ui/label.tsx"
+        },
+        {
+          "path": "src/lib/components/ui/toggle-group.tsx",
+          "type": "registry:component",
+          "target": "components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/format.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/types.ts"
+        },
+        {
+          "path": "src/lib/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/trading/theme-provider.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/trading/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "trading-terminal",
+      "type": "registry:block",
+      "title": "Trading terminal",
+      "description": "Every trading-ui component at once: chart, book, depth, tape, ticket, positions and blotter.",
+      "registryDependencies": [
+        "@trading-ui/trading-provider",
+        "@trading-ui/panel-boundary",
+        "@trading-ui/panel",
+        "@trading-ui/segmented-control",
+        "@trading-ui/number-field",
+        "@trading-ui/price",
+        "@trading-ui/delta",
+        "@trading-ui/stat",
+        "@trading-ui/sparkline",
+        "@trading-ui/candle-chart",
+        "@trading-ui/depth-chart",
+        "@trading-ui/order-book",
+        "@trading-ui/trade-tape",
+        "@trading-ui/ticker-tape",
+        "@trading-ui/watchlist",
+        "@trading-ui/symbol-header",
+        "@trading-ui/order-ticket",
+        "@trading-ui/positions-table",
+        "@trading-ui/order-blotter",
+        "@trading-ui/fills-table",
+        "@trading-ui/indicator-pane",
+        "@trading-ui/buy-sell-buttons",
+        "@trading-ui/quick-trade-bar",
+        "@trading-ui/bracket-fields",
+        "@trading-ui/interval-picker",
+        "@trading-ui/time-range-picker",
+        "@trading-ui/session-clock",
+        "@trading-ui/dom-ladder",
+        "@trading-ui/volume-profile",
+        "@trading-ui/market-heatmap",
+        "@trading-ui/quote-grid",
+        "@trading-ui/day-range-bar",
+        "@trading-ui/pnl-chart",
+        "@trading-ui/account-summary",
+        "@trading-ui/exposure-bar",
+        "@trading-ui/allocation-bar",
+        "@trading-ui/connection-status",
+        "@trading-ui/symbol-search",
+        "@trading-ui/price-alerts"
+      ],
+      "files": []
+    }
+  ]
+}
